@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { booking, heroContent, heroNav, intlNav, locations, site } from '../data/content'
 import BookingModal from './BookingModal'
-import { goSection, prefersReducedMotion } from '../hooks'
+import { goSection, lockBodyScroll, prefersReducedMotion, unlockBodyScroll } from '../hooks'
 
 const INTL = '/international-patients'
 const navFor = (path) => (path === INTL ? intlNav : heroNav)
@@ -199,12 +199,11 @@ export function MobileMenu({ open, onClose, path }) {
         f[0].focus()
       }
     }
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockBodyScroll()
     window.addEventListener('keydown', onKey)
     return () => {
       window.clearTimeout(t)
-      document.body.style.overflow = prev
+      unlockBodyScroll()
       window.removeEventListener('keydown', onKey)
     }
   }, [open, onClose])

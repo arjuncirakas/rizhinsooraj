@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Arrow, PlusIcon } from '../components/Shell'
 import BookingModal from '../components/BookingModal'
-import { consultClick, goToRoute, prefersReducedMotion, scrollToId } from '../hooks'
+import { consultClick, goToRoute, lockBodyScroll, prefersReducedMotion, scrollToId, unlockBodyScroll } from '../hooks'
 import { aboutShowcase, areas, heroContent, images, locations, techShowcase, technology } from '../data/content'
 
 
@@ -104,8 +104,7 @@ function AboutModal({ card, onClose, onAction }) {
   const closeRef = useRef(null)
   useEffect(() => {
     if (!card) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockBodyScroll()
     const t = window.setTimeout(() => closeRef.current?.focus(), 30)
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -116,7 +115,7 @@ function AboutModal({ card, onClose, onAction }) {
     window.addEventListener('keydown', onKey)
     return () => {
       window.clearTimeout(t)
-      document.body.style.overflow = prevOverflow
+      unlockBodyScroll()
       window.removeEventListener('keydown', onKey)
     }
   }, [card, onClose])
@@ -410,8 +409,7 @@ function AreaSheet({ card, onClose, returnFocus }) {
   const sheetRef = useRef(null)
   useEffect(() => {
     if (!card) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockBodyScroll()
     const t = window.setTimeout(() => closeRef.current?.focus(), 30)
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -434,7 +432,7 @@ function AreaSheet({ card, onClose, returnFocus }) {
     const back = returnFocus.current
     return () => {
       window.clearTimeout(t)
-      document.body.style.overflow = prevOverflow
+      unlockBodyScroll()
       window.removeEventListener('keydown', onKey)
       back?.focus?.({ preventScroll: true })
     }

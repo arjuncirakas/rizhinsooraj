@@ -1,6 +1,7 @@
 ﻿import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { booking, locations } from '../data/content'
+import { lockBodyScroll, unlockBodyScroll } from '../hooks'
 
 const todayISO = () => {
   const d = new Date()
@@ -51,8 +52,7 @@ export default function BookingModal({ hospitalIndex = 0, onClose }) {
 
   useEffect(() => {
     const prev = document.activeElement
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockBodyScroll()
     const t = window.setTimeout(() => firstRef.current?.focus(), 60)
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
@@ -68,7 +68,7 @@ export default function BookingModal({ hospitalIndex = 0, onClose }) {
     return () => {
       window.clearTimeout(t)
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
+      unlockBodyScroll()
       prev?.focus?.({ preventScroll: true })
     }
   }, [onClose])

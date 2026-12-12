@@ -32,6 +32,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body[data-scroll-lock] {
+  overscroll-behavior: none;
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -1959,6 +1962,7 @@ main [id] { scroll-margin-top: 84px; }
   background: rgb(22 20 28 / 0.42);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   animation: sheetFade 0.35s var(--ease) both;
+  overscroll-behavior: none;
 }
 .sheet {
   position: relative;
@@ -2443,6 +2447,7 @@ main [id] { scroll-margin-top: 84px; }
   background: rgb(10 8 18 / 0.62);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   animation: abmFade 260ms var(--ease) both;
+  overscroll-behavior: none;
 }
 @keyframes abmFade { from { opacity: 0; } to { opacity: 1; } }
 .abm {
@@ -2660,9 +2665,11 @@ main [id] { scroll-margin-top: 84px; }
   display: grid; place-items: center; padding: 1rem;
   background: rgb(8 5 14 / 0.62); backdrop-filter: blur(6px);
   animation: bk-fade 260ms var(--ease);
+  overscroll-behavior: none;
 }
 .bk-dialog {
   position: relative; width: min(520px, 100%); max-height: calc(100dvh - 2rem); overflow: auto;
+  overscroll-behavior: contain;
   padding: clamp(1.4rem, 3vw, 2rem);
   border-radius: 24px; background: #fff; color: #14101b;
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);

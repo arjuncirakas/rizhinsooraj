@@ -1,5 +1,57 @@
 import { useEffect, useState } from 'react'
 
+/** Nested-safe body scroll lock so page content cannot move under open modals/menus. */
+let scrollLockCount = 0
+let scrollLockY = 0
+
+function applyScrollLockStyles(y) {
+  const { body, documentElement: html } = document
+  const gap = window.innerWidth - html.clientWidth
+  body.dataset.scrollLock = '1'
+  body.style.position = 'fixed'
+  body.style.top = `-${y}px`
+  body.style.left = '0'
+  body.style.right = '0'
+  body.style.width = '100%'
+  body.style.overflow = 'hidden'
+  if (gap > 0) body.style.paddingRight = `${gap}px`
+  html.style.overflow = 'hidden'
+}
+
+function clearScrollLockStyles() {
+  const { body, documentElement: html } = document
+  body.style.position = ''
+  body.style.top = ''
+  body.style.left = ''
+  body.style.right = ''
+  body.style.width = ''
+  body.style.overflow = ''
+  body.style.paddingRight = ''
+  html.style.overflow = ''
+  delete body.dataset.scrollLock
+}
+
+export function lockBodyScroll() {
+  if (typeof document === 'undefined') return
+  if (scrollLockCount === 0) {
+    scrollLockY = window.scrollY || window.pageYOffset || 0
+    applyScrollLockStyles(scrollLockY)
+  }
+  scrollLockCount += 1
+}
+
+export function unlockBodyScroll() {
+  if (typeof document === 'undefined') return
+  if (scrollLockCount === 0) return
+  scrollLockCount -= 1
+  if (scrollLockCount > 0) return
+  const y = scrollLockY
+  clearScrollLockStyles()
+  window.scrollTo(0, y)
+  // Second pass after layout settles (iOS / Strict Mode remounts).
+  window.requestAnimationFrame(() => window.scrollTo(0, y))
+}
+
 /** Toggles `.is-in` on [data-reveal] as elements enter/leave view so reveals replay on scroll. */
 export function useReveal(key) {
   useEffect(() => {
