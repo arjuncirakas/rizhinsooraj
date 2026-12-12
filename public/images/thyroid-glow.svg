@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Stylised illustration of the thyroid gland with a purple glow">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#b98ae6" stop-opacity="0.8"/>
+      <stop offset="45%" stop-color="#8a52c4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6b2fa0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lobeL" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#cfaef1"/>
+      <stop offset="50%" stop-color="#8e55c5"/>
+      <stop offset="100%" stop-color="#4a1f73"/>
+    </linearGradient>
+    <linearGradient id="lobeR" x1="0.9" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#d8bcf4"/>
+      <stop offset="50%" stop-color="#9259c9"/>
+      <stop offset="100%" stop-color="#451c6c"/>
+    </linearGradient>
+    <linearGradient id="trach" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9def4"/>
+      <stop offset="50%" stop-color="#fbf8fe"/>
+      <stop offset="100%" stop-color="#dccdec"/>
+    </linearGradient>
+    <linearGradient id="isth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a86fd8"/>
+      <stop offset="100%" stop-color="#6a319f"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#3a1460" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <circle cx="300" cy="310" r="290" fill="url(#glow)"/>
+  <!-- trachea -->
+  <rect x="266" y="30" width="68" height="540" rx="34" fill="url(#trach)" stroke="#d6c5e8" stroke-width="2"/>
+  <g stroke="#c9b5e0" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M274 80 H326"/><path d="M272 118 H328"/><path d="M271 156 H329"/><path d="M270 194 H330"/>
+    <path d="M270 232 H330"/><path d="M270 270 H330"/><path d="M270 308 H330"/><path d="M270 346 H330"/>
+    <path d="M270 384 H330"/><path d="M270 422 H330"/><path d="M271 460 H329"/><path d="M272 498 H328"/><path d="M274 536 H326"/>
+  </g>
+  <g filter="url(#shadow)">
+    <!-- left lobe: pointed upper pole, rounded lower pole -->
+    <path d="M272 196
+             C236 204 196 240 188 300
+             C180 362 196 432 236 452
+             C262 464 280 440 280 404
+             L280 226
+             C280 208 278 198 272 196 Z" fill="url(#lobeL)"/>
+    <!-- right lobe -->
+    <path d="M328 196
+             C364 204 404 240 412 300
+             C420 362 404 432 364 452
+             C338 464 320 440 320 404
+             L320 226
+             C320 208 322 198 328 196 Z" fill="url(#lobeR)"/>
+    <!-- pyramidal lobe hint -->
+    <path d="M296 196 C292 170 300 150 304 140 C308 152 312 172 306 196 Z" fill="#9a61cc" opacity="0.9"/>
+    <!-- isthmus -->
+    <path d="M276 338 C290 352 310 352 324 338 L324 392 C310 406 290 406 276 392 Z" fill="url(#isth)"/>
+  </g>
+  <path d="M214 270 C204 310 208 360 226 396" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M386 270 C396 310 392 360 374 396" fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round" filter="url(#soft)"/>
+  <!-- parathyroid glands (small, behind lobes) -->
+  <g fill="#f6ecc9" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2">
+    <ellipse cx="206" cy="286" rx="9" ry="12"/>
+    <ellipse cx="214" cy="392" rx="9" ry="12"/>
+    <ellipse cx="394" cy="286" rx="9" ry="12"/>
+    <ellipse cx="386" cy="392" rx="9" ry="12"/>
+  </g>
+</svg>
