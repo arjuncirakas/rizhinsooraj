@@ -109,6 +109,7 @@ export const images = {
 
 export const site = {
   brand: 'Dr. Rizhin Sooraj',
+  logo: 'VdeoKompany',
   nameLead: 'Dr.',
   nameRest: 'Rizhin Sooraj',
   title: 'Endocrine, Thyroid & Breast Surgeon',

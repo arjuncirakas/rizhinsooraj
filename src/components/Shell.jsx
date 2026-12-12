@@ -115,7 +115,7 @@ export function SiteNav({ path, onMenu, menuOpen }) {
             }}
           >
             <span className="sn-mark-wrap"><BrandMark /></span>
-            <span className="sn-brand-t">{site.brand}</span>
+            <span className="sn-brand-t">{site.logo}</span>
           </a>
         </div>
         <nav className="sn-links sn-enter" style={{ '--i': 1 }} aria-label="Primary">
@@ -223,7 +223,7 @@ export function MobileMenu({ open, onClose, path }) {
             <a href="#/" className="mm-brand" onClick={onClose}>
               <span className="mm-mark"><BrandMark /></span>
               <span>
-                <span className="mm-brand-t">{site.brand}</span>
+                <span className="mm-brand-t">{site.logo}</span>
                 <span className="mm-brand-r">{site.title}</span>
               </span>
             </a>
