@@ -21,8 +21,12 @@ export default function App() {
   useReveal(current.key)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    const raf = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    })
     document.getElementById('main')?.focus({ preventScroll: true })
+    return () => window.cancelAnimationFrame(raf)
   }, [path])
 
   const [menuFor, setMenuFor] = useState(path)

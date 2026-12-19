@@ -234,7 +234,16 @@ export function MobileMenu({ open, onClose, path }) {
           </div>
 
           {!isHome && (
-            <a href="#/" className="mm-back" onClick={onClose} style={{ '--i': 0 }}>
+            <a
+              href="#/"
+              className="mm-back"
+              onClick={(e) => {
+                e.preventDefault()
+                window.location.hash = '#/'
+                onClose()
+              }}
+              style={{ '--i': 0 }}
+            >
               <Arrow dir="left" />
               Back to home
             </a>
@@ -255,7 +264,18 @@ export function MobileMenu({ open, onClose, path }) {
               if (item.href) {
                 const on = path === item.href.slice(1)
                 return (
-                  <a key={item.label} href={item.href} className={on ? 'is-on' : ''} aria-current={on ? 'page' : undefined} onClick={onClose} style={style}>
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className={on ? 'is-on' : ''}
+                    aria-current={on ? 'page' : undefined}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      window.location.hash = item.href
+                      onClose()
+                    }}
+                    style={style}
+                  >
                     {body}
                   </a>
                 )

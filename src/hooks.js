@@ -50,10 +50,10 @@ export function unlockBodyScroll() {
   const lockedHash = scrollLockHash
   const y = readHash() === lockedHash ? scrollLockY : 0
   clearScrollLockStyles()
-  window.scrollTo(0, y)
+  window.scrollTo({ top: y, left: 0, behavior: 'instant' })
   // Second pass after layout settles (iOS / Strict Mode remounts), unless the route changed.
   window.requestAnimationFrame(() => {
-    window.scrollTo(0, readHash() === lockedHash ? y : 0)
+    window.scrollTo({ top: readHash() === lockedHash ? y : 0, left: 0, behavior: 'instant' })
   })
 }
 
