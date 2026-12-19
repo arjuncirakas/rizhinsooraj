@@ -10,7 +10,7 @@ export const images = {
     alt: 'Doctor in a white coat with a stethoscope (temporary stock photograph)',
   },
   processDoctor: {
-    src: '/images/process-doctor.jpg',
+    src: '/images/process-doctor.png',
     alt: 'Dr. Rizhin Sooraj in a white coat (temporary placeholder photograph)',
   },
   doctorPortrait: {
@@ -77,6 +77,18 @@ export const images = {
     src: '/images/arc-spy.jpg',
     alt: 'Fluorescence imaging camera above the surgical field, with a perfusion image on the monitor',
   },
+  arcPth: {
+    src: '/images/arc-pth.jpg',
+    alt: 'Gloved hand loading a sample cartridge into a compact intraoperative PTH analyser',
+  },
+  arcSlnb: {
+    src: '/images/arc-slnb.jpg',
+    alt: 'Fluorescence probe over a draped surgical field, with a glowing lymph node on the monitor and blue dye on the tray',
+  },
+  arcVabb: {
+    src: '/images/arc-vabb.jpg',
+    alt: 'Handheld vacuum-assisted biopsy device beside an ultrasound probe and monitor',
+  },
   intlWelcome: {
     src: '/images/intl-welcome.jpg',
     alt: 'International patient with a suitcase and medical records being welcomed by a patient coordinator at a hospital reception',
@@ -123,8 +135,8 @@ export const site = {
   footerRest: 'careful surgical care.',
   /** Footer contacts — empty values are hidden. WhatsApp uses `booking.whatsapp`. */
   email: '',
-  phone: '',
-  social: { instagram: '', facebook: '', linkedin: '' },
+  phone: '+91 70289 87297',
+  social: { instagram: 'https://www.instagram.com/dr.rizhinsooraj/', facebook: '', linkedin: '' },
 }
 
 export const nav = [
@@ -172,140 +184,167 @@ export const aboutShowcase = {
   lead: 'Specialist surgical consultation and treatment in Thiruvananthapuram, Kollam and surrounding regions of Kerala.',
   left: 'My practice focuses on the diagnosis and surgical management of conditions affecting the thyroid, parathyroid, adrenal glands and breast.',
   right: 'Every patient deserves a clear understanding of their diagnosis, the available treatment options and the expected outcomes before making a decision about surgery. My approach combines evidence-based surgical practice, careful preoperative assessment and a commitment to patient-centred care.',
-  /** “What We Do” strip — left rail + four static cards (reference layout). */
+  /** “What Do We Offer” strip — left rail + five surgical speciality cards. */
   offer: {
-    title: 'What We Do',
+    title: 'What Do We Offer',
     cta: 'Book a Consultation',
     ctaTarget: 'contact',
-    note: 'Specialist surgical care. Personal attention. Thoughtful decisions.',
-    featuredIds: ['endocrine', 'ionm', 'places'],
+    featuredIds: ['thyroid-offer', 'parathyroid-offer', 'breast-offer', 'salivary-offer', 'adrenal-offer'],
   },
   defaultActive: 0,
   cards: [
     {
-      id: 'quals',
-      pill: 'Qualifications',
-      title: 'MCh Trained',
-      cta: 'View profile',
-      target: 'about',
-      image: 'heroSurgeon',
-      pos: '50% 50%',
-      fit: 'cover',
-      summary: 'Super-speciality surgical training dedicated to endocrine, thyroid and breast conditions with evidence-based clinical judgement.',
-      highlights: [
-        'MBBS, MS, MRCS (Edinburgh) & MCh',
-        'Dedicated focus on thyroid, parathyroid, adrenal & breast surgery',
-        'Careful preoperative assessment and transparent patient counselling',
-      ],
-      actionLabel: 'Book a consultation',
-      actionTarget: 'contact',
-    },
-    {
-      id: 'endocrine',
-      pill: 'Specialities',
-      title: 'Endocrine Care',
-      featureLine: 'Specialist Care, Thoughtfully Delivered',
-      cta: 'Explore',
-      target: 'areas',
-      image: 'thyroid',
+      id: 'thyroid-offer',
+      pill: 'Endocrine Surgery',
+      title: 'Thyroid Surgery',
+      featureLine: 'Thyroid Surgery',
+      cta: 'Learn more',
+      target: 'locations',
+      image: 'arcThyroid',
       pattern: 'offerPattern',
       pos: '50% 30%',
-      summary: 'Comprehensive surgical management for benign and malignant disorders of the thyroid, parathyroid, adrenal glands and breast.',
+      summary: 'Specialist surgical management for thyroid nodules, goitre, thyroid cancer and complex or revision thyroid conditions.',
       highlights: [
-        'Thyroid nodules, goitre, thyroid cancer & revision surgery',
-        'Primary, secondary & tertiary hyperparathyroidism',
-        'Laparoscopic adrenal surgery & oncoplastic breast care',
+        'Thyroid nodules, goitre & thyroid cancer',
+        'Total, hemithyroidectomy & completion thyroidectomy',
+        'Central & lateral neck dissection, revision & selected remote-access procedures',
       ],
-      actionLabel: 'Explore specialities',
-      actionTarget: 'areas',
-    },
-    {
-      id: 'ionm',
-      pill: 'Nerve Safety',
-      title: 'IONM Guided',
-      cta: 'Learn more',
-      target: 'technology',
-      image: 'ionm',
-      pos: '50% 40%',
-      summary: 'Intraoperative Nerve Monitoring helps identify and verify recurrent laryngeal nerve function in real time during thyroid and parathyroid surgery, supporting careful dissection when indicated.',
-      highlights: [
-        'Continuous & intermittent nerve integrity verification',
-        'Added safety in complex, large goitre and revision cases',
-        'Focused on preserving voice quality and swallowing function',
-      ],
-      actionLabel: 'View surgical technology',
-      actionTarget: 'technology',
-    },
-    {
-      id: 'spy',
-      pill: 'Imaging',
-      title: 'SPY Vision',
-      cta: 'Learn more',
-      target: 'technology',
-      image: 'technology',
-      pos: '50% 45%',
-      glowArt: true,
-      summary: 'SPY near-infrared fluorescence imaging provides real-time visualisation of tissue perfusion and parathyroid viability during surgery.',
-      highlights: [
-        'Real-time blood flow & perfusion assessment',
-        'Helps protect parathyroid glands during thyroidectomy',
-        'Supports confident intraoperative decision-making',
-      ],
-      actionLabel: 'View surgical technology',
-      actionTarget: 'technology',
-    },
-    {
-      id: 'places',
-      pill: 'Hospitals',
-      title: '4 Locations',
-      cta: 'Book visit',
-      target: 'locations',
-      image: 'adrenal',
-      pos: '50% 40%',
-      summary: 'Specialist consultations and surgical care available across four established hospital centres in southern Kerala — Travancore Medicity in Kollam, PRS Hospital and SP Medifort Hospital in Thiruvananthapuram, and KTCT Hospital in Attingal — so patients can access care closer to home with coordinated follow-up.',
-      highlights: [
-        'Travancore Medicity, Kollam, Kerala',
-        'PRS Hospital & SP Medifort Hospital, Thiruvananthapuram, Kerala',
-        'KTCT Hospital, Attingal, Kerala',
-      ],
-      actionLabel: 'See hospital locations',
+      actionLabel: 'Book a consultation',
       actionTarget: 'locations',
     },
     {
-      id: 'global',
-      pill: 'Global Care',
-      title: 'International',
+      id: 'parathyroid-offer',
+      pill: 'Endocrine Surgery',
+      title: 'Parathyroid Surgery',
       cta: 'Learn more',
-      route: '#/international-patients',
-      image: 'heroInternational',
-      pos: '50% 50%',
-      summary: 'Structured pre-arrival review, consultation scheduling and surgical care coordination for patients travelling from abroad.',
+      target: 'locations',
+      image: 'arcParathyroid',
+      pos: '50% 35%',
+      summary: 'Focused evaluation and surgical treatment for parathyroid disorders and hypercalcaemia due to parathyroid disease.',
       highlights: [
-        'Pre-visit medical record & imaging review',
-        'Coordinated consultation, surgery and recovery timelines',
-        'Clear communication for patients and accompanying family',
+        'Primary hyperparathyroidism',
+        'Parathyroid adenoma localisation & excision',
+        'Hypercalcaemia due to parathyroid disease',
       ],
-      actionLabel: 'International patient guide',
-      actionRoute: '#/international-patients',
+      actionLabel: 'Book a consultation',
+      actionTarget: 'locations',
+    },
+    {
+      id: 'breast-offer',
+      pill: 'Breast Care',
+      title: 'Breast Surgery',
+      cta: 'Learn more',
+      target: 'locations',
+      image: 'arcBreast',
+      pos: '50% 35%',
+      summary: 'Comprehensive evaluation and surgical care for benign breast disease and breast cancer with a focus on oncological safety and cosmesis.',
+      highlights: [
+        'Breast lumps, nipple discharge & benign breast disease',
+        'Breast cancer surgery & breast-conserving surgery',
+        'Oncoplastic breast surgery',
+      ],
+      actionLabel: 'Book a consultation',
+      actionTarget: 'locations',
+    },
+    {
+      id: 'salivary-offer',
+      pill: 'Head & Neck',
+      title: 'Salivary Gland Surgery',
+      cta: 'Learn more',
+      target: 'locations',
+      image: 'arcIonm',
+      pos: '50% 40%',
+      summary: 'Careful surgical management of benign and malignant salivary gland conditions with attention to nerve preservation.',
+      highlights: [
+        'Parotid & submandibular gland tumours and swellings',
+        'Careful dissection with facial nerve preservation',
+        'Preoperative evaluation and tailored surgical planning',
+      ],
+      actionLabel: 'Book a consultation',
+      actionTarget: 'locations',
+    },
+    {
+      id: 'adrenal-offer',
+      pill: 'Endocrine Surgery',
+      title: 'Adrenal Surgery',
+      cta: 'Learn more',
+      target: 'locations',
+      image: 'arcAdrenal',
+      pos: '50% 35%',
+      summary: 'Specialist surgical evaluation and management of functional and non-functional adrenal tumours.',
+      highlights: [
+        'Adrenal incidentalomas & surgical evaluation of adrenal tumours',
+        'Pheochromocytoma & primary aldosteronism',
+        'Cushing syndrome due to adrenal disease',
+      ],
+      actionLabel: 'Book a consultation',
+      actionTarget: 'locations',
     },
   ],
 }
 
 export const areas = {
   tag: 'Specialities',
-  titleLines: ['Areas of Special', 'Interest'],
+  titleLines: ['Areas of', 'Specialities'],
   /*
    * Arc carousel cards. Areas reuse `items` below; the two technology cards
    * reuse `technology.techs` (see Home.jsx). Subtitles are short summaries of
    * the supplied lists, not new claims.
    */
   cards: [
-    { id: 'thyroid', kind: 'area', subtitle: 'Nodules, goitre & cancer', image: 'arcThyroid' },
-    { id: 'parathyroid', kind: 'area', subtitle: 'Hyperparathyroidism', image: 'arcParathyroid' },
-    { id: 'adrenal', kind: 'area', subtitle: 'Tumours & incidentalomas', image: 'arcAdrenal' },
-    { id: 'breast', kind: 'area', subtitle: 'Lumps & breast cancer', image: 'arcBreast' },
-    { id: 'ionm', kind: 'tech', title: 'Nerve Monitoring (IONM)', subtitle: 'Nerve function in surgery', image: 'arcIonm' },
-    { id: 'spy', kind: 'tech', title: 'SPY Fluorescence Imaging', subtitle: 'Real-time tissue perfusion', image: 'arcSpy' },
+    {
+      id: 'ionm',
+      kind: 'tech',
+      title: 'Nerve Monitoring (IONM)',
+      fullTitle: 'Intraoperative Neuromonitoring (IONM)',
+      subtitle: 'Nerve function in surgery',
+      image: 'arcIonm',
+      paragraphs: ['Real-time monitoring to help identify and assess the function of nerves during thyroid surgery.'],
+    },
+    {
+      id: 'icg',
+      kind: 'tech',
+      title: 'ICG Parathyroid Imaging',
+      fullTitle: 'ICG Camera-Based Parathyroid Identification',
+      subtitle: 'Gland identification',
+      image: 'arcSpy',
+      paragraphs: [
+        'Indocyanine Green (ICG) fluorescence imaging for identification of parathyroid glands and assessment of their vascularity.',
+      ],
+    },
+    {
+      id: 'pth',
+      kind: 'tech',
+      title: 'Intraoperative PTH',
+      fullTitle: 'Intraoperative PTH Monitoring',
+      subtitle: 'Confirms adenoma removal',
+      image: 'arcPth',
+      paragraphs: [
+        'Rapid measurement of parathyroid hormone (PTH) during surgery to confirm successful removal of a parathyroid adenoma.',
+      ],
+    },
+    {
+      id: 'sentinel',
+      kind: 'tech',
+      title: 'Sentinel Node Mapping',
+      fullTitle: 'Dual-Dye Sentinel Lymph Node Mapping',
+      subtitle: 'Dual-dye staging',
+      image: 'arcSlnb',
+      paragraphs: [
+        'Combined methylene blue and Indocyanine Green (ICG) technique for sentinel lymph node identification and staging, which increases the sensitivity of lymph node assessment in breast cancer surgery.',
+      ],
+    },
+    {
+      id: 'vabb',
+      kind: 'tech',
+      title: 'Vacuum Breast Biopsy',
+      fullTitle: 'Vacuum-Assisted Breast Biopsy (VABB)',
+      subtitle: 'Image-guided biopsy',
+      image: 'arcVabb',
+      paragraphs: [
+        'Minimally invasive, image-guided vacuum-assisted biopsy for diagnosis and removal of selected benign breast lesions, often without conventional open surgery.',
+      ],
+    },
   ],
   items: [
     {
@@ -422,6 +461,76 @@ export const technology = {
   ],
 }
 
+/** Instagram reel marquee shown over the 3D stage on Home. `cover` (optional) is a /public image path per reel. */
+/** Doctor's direct channels. Empty `email` / `facebook` render as "coming soon". */
+export const doctorContact = {
+  phone: '+917028987297',
+  phoneLabel: '+91 70289 87297',
+  whatsapp: '917028987297',
+  email: '',
+  instagram: 'https://www.instagram.com/dr.rizhinsooraj/',
+  instagramHandle: '@dr.rizhinsooraj',
+  facebook: '',
+}
+
+/** Contact bars shared by Home and International. `waText` pre-fills the WhatsApp message. */
+export function contactSteps({ waText = '', phoneNote = 'Appointments and consultation enquiries', emailNote = 'Share reports and detailed queries' } = {}) {
+  const c = doctorContact
+  const wa = `https://wa.me/${c.whatsapp}${waText ? `?text=${encodeURIComponent(waText)}` : ''}`
+  return [
+    {
+      no: '01',
+      icon: 'phone',
+      label: 'Call or WhatsApp',
+      value: c.phoneLabel,
+      note: phoneNote,
+      actions: [
+        { icon: 'phone', label: 'Call', href: `tel:${c.phone}` },
+        { icon: 'whatsapp', label: 'WhatsApp', href: wa, external: true },
+      ],
+    },
+    {
+      no: '02',
+      icon: 'mail',
+      label: 'Email',
+      value: c.email || 'Email address coming soon',
+      note: emailNote,
+      href: c.email ? `mailto:${c.email}` : '',
+    },
+    {
+      no: '03',
+      icon: 'instagram',
+      label: 'Instagram',
+      value: c.instagramHandle,
+      note: 'Patient education and updates',
+      href: c.instagram,
+      external: true,
+    },
+    {
+      no: '04',
+      icon: 'facebook',
+      label: 'Facebook',
+      value: c.facebook ? 'Dr. Rizhin Sooraj' : 'Facebook page coming soon',
+      note: 'News, events and announcements',
+      href: c.facebook,
+      external: true,
+    },
+  ]
+}
+
+export const instagram = {
+  handle: 'dr.rizhinsooraj',
+  profile: 'https://www.instagram.com/dr.rizhinsooraj/',
+  eyebrow: 'On Instagram',
+  title: 'Follow @dr.rizhinsooraj',
+  cta: 'Visit profile',
+  watch: 'Watch reel',
+  reels: [
+    'DfXGIecEaGN', 'Df6XtmMH2zM', 'DgSifp5NgzH', 'Dgh3q6VhXmD', 'DgxSLmMsa8A', 'DhIaca2BbV8', 'DeJvCenDNBs',
+    'DePEDJpEkyz', 'Deb0j28AjSK', 'DgZ8tAISA7C', 'Dgml34QgEOz', 'DeEz9cmpqAh', 'Dd9U-6NChqi', 'DgsXXv4CRBl',
+  ].map((id) => ({ id, url: `https://www.instagram.com/reel/${id}/`, cover: `/images/reels/${id}.jpg` })),
+}
+
 /** Technology showcase: intro, banner and capability rows. Copy drawn from `technology`, `home` and `site` above. */
 export const techShowcase = {
   eyebrow: 'Advanced Surgical Technology',
@@ -474,34 +583,13 @@ export const techShowcase = {
     },
   ],
   process: {
-    eyebrow: '4 Clear Steps',
-    title: 'Careful Process, Thoughtful Decisions',
-    titleLead: 'Careful Process,',
-    titleRest: 'Thoughtful Decisions',
-    intro: 'From the first conversation to recovery, every stage of care is planned with clarity, evidence and personal attention.',
+    eyebrow: 'Get in Touch',
+    title: 'Connect with Dr. Rizhin Sooraj',
+    titleLead: 'Connect with',
+    titleRest: 'Dr. Rizhin Sooraj',
+    intro: 'For appointments, second opinions or questions about your reports, reach the doctor directly through any of these channels.',
     image: 'processDoctor',
-    steps: [
-      {
-        no: '01',
-        title: 'Specialist Consultation',
-        text: 'Discuss your diagnosis, available options and expected outcomes before any decision about surgery.',
-      },
-      {
-        no: '02',
-        title: 'Careful Assessment',
-        text: 'Evidence-based preoperative assessment for thyroid, parathyroid, adrenal and breast conditions.',
-      },
-      {
-        no: '03',
-        title: 'Guided Surgery',
-        text: 'When indicated, IONM and SPY fluorescence imaging support careful surgical dissection.',
-      },
-      {
-        no: '04',
-        title: 'Recovery & Follow-up',
-        text: 'Postoperative care and follow-up arrangements are planned with clarity and personal attention.',
-      },
-    ],
+    steps: contactSteps(),
     ctaBar: 'Specialist surgical care across Kerala hospitals',
     cta: 'Book a Consultation',
   },
@@ -610,12 +698,12 @@ export const booking = {
 
 /** Site navigation (fixed bar over the hero). `target` = section id on Home; `contact` resolves per page. */
 export const heroNav = [
-  { label: 'About', target: 'about' },
   { label: 'Specialities', target: 'areas' },
-  { label: 'Technology', target: 'technology' },
+  { label: 'Offerings', target: 'about' },
+  { label: 'Reels', target: 'technology' },
+  { label: 'Connect', target: 'tech-capabilities' },
   { label: 'Hospitals', target: 'locations' },
   { label: 'International', href: '#/international-patients' },
-  { label: 'Contact', target: 'contact' },
 ]
 
 /** Nav shown on the International Patients page — its own sections only. */
@@ -632,7 +720,6 @@ export const heroContent = {
   title: 'Dr. Rizhin Sooraj',
   role: 'Endocrine, Thyroid & Breast Surgeon',
   qualifications: 'MBBS · MS · MRCS (Edin) · MCh',
-  intro: 'Specialist surgical care. Personal attention. Thoughtful decisions.',
   background: {
     src: '/images/hero-abstract-3d.jpg',
     srcSmall: '/images/hero-abstract-3d.jpg',
@@ -661,100 +748,48 @@ export const floatBar = {
 }
 
 export const international = {
-  title: 'International Patients',
   subtitle: 'Specialist Surgical Care in Kerala, India',
   focus: 'Thyroid · Parathyroid · Adrenal · Breast',
   bookCta: 'Book a Consultation',
-  heroLinks: [
-    { value: '06', label: 'Treatment Journey', target: 'ip-journey' },
-    { value: '07', label: 'Documents to Share', target: 'ip-docs' },
-    { value: 'Enquire', label: 'International Patients', target: 'ip-contact' },
+  bookText: 'Help with consultations, records review and treatment planning before you travel.',
+  journeyTag: '6 Clear Steps',
+  journeyTitleLead: 'Your Treatment',
+  journeyTitleRest: 'Journey',
+  journey: [
+    { no: '01', title: 'Initial Enquiry', text: 'Share your medical concern and preferred travel dates.' },
+    { no: '02', title: 'Records Review', text: 'Send imaging, lab, biopsy or FNAC reports and previous treatment details.' },
+    { no: '03', title: 'Specialist Consultation', text: 'Discuss your diagnosis, further investigations and treatment options.' },
+    { no: '04', title: 'Treatment Planning', text: 'If surgery is advised, review the procedure, hospital stay and estimated costs.' },
+    { no: '05', title: 'Admission & Surgery', text: 'Surgery is planned around your condition and the right hospital facilities.' },
+    { no: '06', title: 'Recovery & Follow-up', text: 'Postoperative care and follow-up are arranged before you return home.' },
   ],
   prepTitleLead: 'Documents &',
   prepTitleRest: 'Planning Your Visit',
   documentsLabel: 'Records',
+  documentsTag: 'Documents to Share',
   documentsNote: 'Share before you travel',
   documentsCta: 'Share on WhatsApp',
   documentsMessage: 'Hello, I am an international patient and would like to share my medical records for review.',
-  planningLabel: 'Visit',
-  planningNote: 'Consultation, treatment & review',
-  contactMessage: 'Hello, I am an international patient and would like to enquire about a consultation with Dr. Rizhin Sooraj.',
-  /** International enquiry email — shown as a button once set. */
-  email: '',
-  paragraphs: [
-    'Dr. Rizhin Sooraj welcomes enquiries from international patients seeking specialist evaluation and surgical treatment for thyroid, parathyroid, adrenal and breast conditions.',
-    'Patients travelling from abroad can receive assistance with coordinating consultations, reviewing medical records and planning their treatment journey.',
-  ],
-  offerTag: 'What We Offer',
-  offerTitleLead: 'Care arranged',
-  offerTitleRest: 'for patients travelling from abroad',
-  offers: [
-    {
-      title: 'Specialist evaluation',
-      text: 'Consultation for thyroid, parathyroid, adrenal and breast conditions, with clear discussion of diagnosis, options and expected outcomes.',
-    },
-    {
-      title: 'Records & coordination',
-      text: 'Help reviewing medical records before travel, and coordinating consultations, investigations and surgical planning where appropriate.',
-    },
-    {
-      title: 'Surgery & follow-up',
-      text: 'When surgery is recommended, hospital arrangements, expected admission and postoperative follow-up can be planned before you return home.',
-    },
-  ],
-  journeyTag: 'Your Treatment Journey',
-  journeyTitleLead: 'Your Treatment',
-  journeyTitleRest: 'Journey',
-  journey: [
-    { no: '1', title: 'Initial Enquiry', text: 'Contact our team with your medical concern and preferred dates of travel.' },
-    {
-      no: '2',
-      title: 'Medical Record Review',
-      text: 'Share your available medical records, including imaging, laboratory reports, biopsy or FNAC reports and previous treatment details.',
-    },
-    {
-      no: '3',
-      title: 'Specialist Consultation',
-      text: 'A consultation will be arranged to discuss your diagnosis, further investigations and possible treatment options.',
-    },
-    {
-      no: '4',
-      title: 'Treatment Planning',
-      text: 'If surgery is recommended, the proposed procedure, hospital arrangements, expected admission and estimated costs can be discussed.',
-    },
-    {
-      no: '5',
-      title: 'Hospital Admission & Surgery',
-      text: 'Surgical treatment will be planned according to your clinical condition and the availability of appropriate hospital facilities.',
-    },
-    {
-      no: '6',
-      title: 'Recovery & Follow-up',
-      text: 'Postoperative care and follow-up arrangements will be discussed before you return home.',
-    },
-  ],
-  documentsTag: 'Documents to Share',
   documents: [
     'Passport identification page',
     'Previous medical records',
     'Ultrasound, CT or MRI reports',
     'FNAC or biopsy reports',
     'Relevant blood investigations',
-    'Previous operation notes, if applicable',
+    'Previous operation notes',
     'Current medication list',
   ],
+  planningLabel: 'Visit',
   planningTag: 'Planning Your Visit',
+  planningNote: 'Consultation, treatment & review',
   planning: [
-    'Our team can help coordinate medical appointments and provide information regarding hospital admission, expected duration of stay and follow-up requirements.',
-    'International patients are advised to plan sufficient time in India for consultation, investigations, treatment and postoperative review.',
-    'Medical visa requirements, travel arrangements and accommodation should be confirmed independently with the appropriate authorities and service providers.',
+    'Appointments, admission and length of stay coordinated for you',
+    'Allow time for consultation, investigations, surgery and review',
+    'Confirm visa, travel and accommodation independently',
   ],
-  contactTag: 'Contact for International Patient Enquiries',
-  contactLead:
-    'Please contact our international patient coordination team for appointment scheduling and treatment enquiries.',
-  contacts: [
-    { label: 'Email', value: '[International patient email]' }, // PLACEHOLDER
-    { label: 'WhatsApp', value: '[International patient contact]' }, // PLACEHOLDER
-  ],
-  closing: 'We look forward to helping you make informed decisions about your surgical care.',
+  contactTag: 'Get in Touch',
+  contactTitleLead: 'International',
+  contactTitleRest: 'Patient Enquiries',
+  contactLead: 'Reach Dr. Rizhin Sooraj directly to schedule a consultation or share your reports before you travel.',
+  contactMessage: 'Hello, I am an international patient and would like to enquire about a consultation with Dr. Rizhin Sooraj.',
 }

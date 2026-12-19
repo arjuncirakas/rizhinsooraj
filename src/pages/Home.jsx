@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Arrow, PlusIcon } from '../components/Shell'
-import BookingModal from '../components/BookingModal'
+import ContactBars from '../components/ContactBars'
+import { ReelStage } from '../components/ReelMarquee'
 import { consultClick, goToRoute, lockBodyScroll, prefersReducedMotion, scrollToId, unlockBodyScroll } from '../hooks'
 import { aboutShowcase, areas, heroContent, images, locations, techShowcase, technology } from '../data/content'
 
@@ -52,24 +53,45 @@ function Hero() {
             </p>
             <p className="hv-quals hv-fade">{h.qualifications}</p>
           </div>
-          <p className="hv-intro hv-fade">{h.intro}</p>
         </div>
 
         <div className="hv-bottom">
-          <div className="hv-meta hv-pop" style={{ '--i': 0 }}>
-            <div className="hv-metrics" role="list" aria-label="Practice highlights">
-              <button type="button" className="hv-metric" onClick={() => scrollToId('locations')}>
-                <span className="hv-metric-v">04</span>
-                <span className="hv-metric-l">Hospital Locations</span>
+          <div className="hv-meta hv-meta--qa hv-pop" style={{ '--i': 0 }}>
+            <div className="hv-metrics hv-metrics--two" role="list" aria-label="Practice highlights">
+              <button type="button" className="hv-metric hv-qa" role="listitem" onClick={() => scrollToId('locations')}>
+                <span className="hv-qa-k">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                    <circle cx="12" cy="10" r="2.3" />
+                  </svg>
+                  Hospital Locations
+                </span>
+                <span className="hv-qa-v">
+                  04 Centres
+                  <svg className="hv-qa-go" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
               </button>
-              <button type="button" className="hv-metric" onClick={() => scrollToId('about')}>
-                <span className="hv-metric-v">MRCS</span>
-                <span className="hv-metric-l">Edin · Super-Specialist</span>
-              </button>
-              <button type="button" className="hv-metric" onClick={() => scrollToId('technology')}>
-                <span className="hv-metric-v">IONM</span>
-                <span className="hv-metric-l">&amp; SPY Guided Care</span>
-              </button>
+              <a
+                href="tel:+917028987297"
+                className="hv-metric hv-qa"
+                role="listitem"
+                aria-label="Call for emergency consultation: +91 70289 87297"
+              >
+                <span className="hv-qa-k">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 4h3.2l1.6 4-2 1.3a11 11 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                  </svg>
+                  Emergency Consultation
+                </span>
+                <span className="hv-qa-v">
+                  +91 70289 87297
+                  <svg className="hv-qa-go" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
 
@@ -205,7 +227,7 @@ function About() {
       aria-labelledby="about-title"
     >
       <div className="ab-wrap">
-        <div className="ab-showcase">
+        {/* <div className="ab-showcase">
           <header className="ab-top">
             <p className="ab-eyebrow ab-rise" style={{ '--i': 0 }}>{a.eyebrow}</p>
             <div className="ab-top-grid">
@@ -245,7 +267,7 @@ function About() {
               </figcaption>
             </figure>
           </div>
-        </div>
+        </div> */}
 
         <div className="ab-offer">
           <div className="ab-offer-side" data-reveal="up">
@@ -257,7 +279,6 @@ function About() {
                 </svg>
               </span>
             </h3>
-            <p className="ab-offer-note">{a.offer.note}</p>
           </div>
 
           <ul className="ab-offer-grid" aria-label="Practice focus">
@@ -385,6 +406,7 @@ function wrapDelta(d, n) {
 
 function arcCards() {
   return areas.cards.map((c) => {
+    if (c.paragraphs) return c
     if (c.kind === 'area') {
       const a = areas.items.find((it) => it.id === c.id)
       return { ...c, title: a.title, list: a.list }
@@ -965,19 +987,9 @@ function Capabilities({ t }) {
         <p className="ps-intro" data-reveal="up" style={{ '--d': '120ms' }}>{p.intro}</p>
       </header>
 
-      <ol className="ps-bars" data-reveal>
-          {p.steps.map((s, i) => (
-            <li key={s.no} className="ps-bar" style={{ '--i': i }}>
-              <div className="ps-bar-copy">
-                <h4 className="ps-bar-t">{s.title}</h4>
-                <p className="ps-bar-x">{s.text}</p>
-              </div>
-              <span className="ps-bar-n">{s.no}</span>
-            </li>
-          ))}
-      </ol>
-      <figure className="ps-figure" data-reveal="up" style={{ '--d': '200ms' }}>
-        <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+      <ContactBars steps={p.steps} />
+      <figure className="ps-figure">
+        <img src={img.src} alt={img.alt} decoding="async" />
       </figure>
     </div>
   )
@@ -985,45 +997,11 @@ function Capabilities({ t }) {
 
 function Technology() {
   const t = techShowcase
-  const band = t.band
-  const pattern = images[band.pattern]
-  const [active, setActive] = useState(0)
 
   return (
-    <section className="panel tech" id="technology" aria-labelledby="tech-title">
+    <section className="panel tech" id="technology">
       <div className="tc-wrap">
-        <div className="tp-stage" data-reveal>
-          <div className="tp-stage-top" aria-hidden="true">
-            <img className="tp-stage-bg" src={pattern.src} alt="" loading="lazy" decoding="async" />
-            <span className="tp-stage-veil" />
-            <span className="tp-stage-lines" />
-            <span className="tp-stage-swoosh" />
-          </div>
-
-          <div className="tp-stage-bottom" aria-hidden="true" />
-
-          <div className="tp-band">
-            <div className="tp-band-body">
-              {band.items.map((item, i) => (
-                <article
-                  key={item.no}
-                  className={`tp-band-col${active === i ? ' is-on' : ''}`}
-                  onMouseEnter={() => setActive(i)}
-                >
-                  <p className="tp-band-n">{item.no}</p>
-                  <h3 className="tp-band-t">{item.title}</h3>
-                  <p className="tp-band-x">{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="tp-band-bar" aria-hidden="true" />
-          </div>
-
-          <h2 id="tech-title" className="tp-stage-title">
-            {band.footerTitle}
-          </h2>
-        </div>
-
+        <ReelStage />
         <Capabilities t={t} />
       </div>
     </section>
@@ -1035,8 +1013,6 @@ const LT_TONES = ['light', 'brand', 'dark', 'lav']
 function Locations() {
   const items = locations.items
   const mapUrl = (l) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name}, ${l.city}`)}`
-  const [bookIdx, setBookIdx] = useState(null)
-  const closeBooking = useCallback(() => setBookIdx(null), [])
 
   return (
     <section className="panel lt" id="locations" aria-labelledby="locs-title">
@@ -1061,15 +1037,11 @@ function Locations() {
                   <h3 className="lt-name">{l.name}</h3>
                   <p className="lt-city">{l.city}</p>
                   <div className="lt-actions">
-                    <button type="button" className="lt-book" onClick={() => setBookIdx(i)}>
-                      <span>{locations.bookCta}</span>
+                    <a className="lt-book" href={mapUrl(l)} target="_blank" rel="noreferrer">
+                      <span>{locations.mapCta}</span>
                       <span className="lt-book-i" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="15" height="15"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </span>
-                    </button>
-                    <a className="lt-map" href={mapUrl(l)} target="_blank" rel="noreferrer">
-                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="10" r="2.3" fill="currentColor" /></svg>
-                      {locations.mapCta}
                     </a>
                   </div>
                 </div>
@@ -1080,7 +1052,6 @@ function Locations() {
 
         <p className="lt-note" data-reveal>{locations.note}</p>
       </div>
-      {bookIdx !== null && <BookingModal hospitalIndex={bookIdx} onClose={closeBooking} />}
     </section>
   )
 }
@@ -1089,9 +1060,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Areas />
       <About />
       <Technology />
-      <Areas />
       <Locations />
     </>
   )
