@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 /** Nested-safe body scroll lock so page content cannot move under open modals/menus. */
 let scrollLockCount = 0
 let scrollLockY = 0
+let scrollLockHash = ''
 
 function applyScrollLockStyles(y) {
   const { body, documentElement: html } = document
@@ -35,6 +36,7 @@ export function lockBodyScroll() {
   if (typeof document === 'undefined') return
   if (scrollLockCount === 0) {
     scrollLockY = window.scrollY || window.pageYOffset || 0
+    scrollLockHash = readHash()
     applyScrollLockStyles(scrollLockY)
   }
   scrollLockCount += 1
@@ -45,11 +47,14 @@ export function unlockBodyScroll() {
   if (scrollLockCount === 0) return
   scrollLockCount -= 1
   if (scrollLockCount > 0) return
-  const y = scrollLockY
+  const lockedHash = scrollLockHash
+  const y = readHash() === lockedHash ? scrollLockY : 0
   clearScrollLockStyles()
   window.scrollTo(0, y)
-  // Second pass after layout settles (iOS / Strict Mode remounts).
-  window.requestAnimationFrame(() => window.scrollTo(0, y))
+  // Second pass after layout settles (iOS / Strict Mode remounts), unless the route changed.
+  window.requestAnimationFrame(() => {
+    window.scrollTo(0, readHash() === lockedHash ? y : 0)
+  })
 }
 
 /** Toggles `.is-in` on [data-reveal] as elements enter/leave view so reveals replay on scroll. */

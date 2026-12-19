@@ -20,8 +20,6 @@ function ReelCard({ reel, n, hidden }) {
       <span className="ig-sheen" aria-hidden="true" />
       <a className="ig-hit" href={reel.url} target="_blank" rel="noreferrer" tabIndex={tab} aria-label={`${ig.watch} ${no} on Instagram`} />
       <header className="ig-top">
-        <span className="ig-avatar" aria-hidden="true">RS</span>
-        <span className="ig-handle">@{ig.handle}</span>
         <span className="ig-type" aria-hidden="true"><IgGlyph size={15} /></span>
       </header>
       <span className="ig-play" aria-hidden="true">
